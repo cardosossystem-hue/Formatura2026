@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGE | Enfermagem 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --secondary: #10b981;
+            --accent: #7000ff;
+            --bg: #020617;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body { 
+            background: var(--bg); 
+            color: #f8fafc; 
+            font-family: 'Poppins', sans-serif; 
+            margin: 0; 
+            background: radial-gradient(circle at top right, #0c4a6e, transparent),
+                        radial-gradient(circle at bottom left, #1e1b4b, transparent);
+            background-attachment: fixed;
+        }
+
+        .header { 
+            padding: 20px; 
+            background: rgba(15, 23, 42, 0.8); 
+            backdrop-filter: blur(15px); 
+            position: sticky; top: 0; z-index: 100; 
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .container { padding: 20px; max-width: 500px; margin: auto; }
+
+        .menu-banner {
+            height: 120px;
+            border-radius: 24px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            padding: 0 25px;
+            border: 1px solid var(--border);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-banner::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, rgba(2, 6, 23, 0.9), transparent);
+        }
+
+        .menu-banner h2 { position: relative; z-index: 1; margin: 0; font-size: 1.3em; text-transform: uppercase; color: #fff; }
+
+        #banner-cad { background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=600'); }
+        #banner-pag { background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=600'); }
+        #banner-cob { background-image: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=600'); }
+        #banner-rel { background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600'); }
+
+        .revenue-card { background: var(--glass); padding: 25px; border-radius: 28px; border: 1px solid var(--border); text-align: center; margin-bottom: 20px; }
+        .revenue-val { font-size: 2.5em; font-weight: 800; color: var(--secondary); display: block; }
+
+        input, select { width: 100%; padding: 15px; margin: 10px 0; background: rgba(255,255,255,0.1); border: 1px solid var(--border); border-radius: 15px; color: #fff; outline: none; }
+        option { background: #0f172a; color: #fff; }
+        label { font-size: 0.75em; color: #fff; opacity: 0.8; text-transform: uppercase; font-weight: 600; display: block; margin-top: 15px; }
+
+        .btn { width: 100%; padding: 16px; border: none; border-radius: 15px; font-weight: 700; cursor: pointer; text-transform: uppercase; transition: 0.3s; }
+        .btn-primary { background: linear-gradient(90deg, var(--primary), var(--accent)); color: white; }
+
+        .card-aluno { background: var(--glass); padding: 18px; border-radius: 20px; margin-bottom: 12px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 10px; }
+        .tab-btn { background: none; border: none; color: #64748b; font-weight: 600; cursor: pointer; padding: 5px 10px; }
+        .tab-btn.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+        
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 2000; }
+        .modal { background: #0f172a; padding: 25px; border-radius: 28px; width: 90%; max-width: 400px; border: 1px solid var(--border); }
+        .hist-item { background: rgba(255,255,255,0.03); padding: 12px; border-radius: 12px; margin-bottom: 8px; border-left: 4px solid var(--secondary); display: flex; justify-content: space-between; align-items: center; }
+        
+        .grid-avisos { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 20px; }
+        .btn-aviso { font-size: 0.65em; padding: 12px 5px; color: white; border-radius: 12px; border: none; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN -->
+    <div id="login-screen" style="display: flex; height: 100vh; align-items: center; justify-content: center;">
+        <div style="background: rgba(15, 23, 42, 0.9); padding: 40px; border-radius: 35px; width: 90%; max-width: 380px; border: 1px solid var(--border); text-align: center;">
+            <i class="fas fa-user-nurse" style="font-size: 3em; color: var(--primary); margin-bottom: 20px;"></i>
+            <h2 style="margin: 0; color: white;">Portal <span style="color: var(--primary);">2026</span></h2>
+            <input type="text" id="user-login" placeholder="Seu CPF">
+            <input type="password" id="user-pass" placeholder="Ano de Nascimento">
+            <button class="btn btn-primary" onclick="autenticar()" style="margin-top: 20px;">Entrar</button>
+        </div>
+    </div>
+
+    <!-- PORTAL ALUNO -->
+    <div id="student-panel" style="display: none;">
+        <div class="header">
+            <h3 style="margin: 0; color: white;">MINHA JORNADA</h3>
+            <button style="position: absolute; right: 20px; top: 22px; color: #ff4d4d; background: none; border: none;" onclick="location.reload()"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+        <div class="container">
+            <div class="menu-banner" style="background-image: url('https://images.unsplash.com/photo-1523050853064-0708f08149e1?auto=format&fit=crop&q=80&w=600');">
+                <h2 style="color: var(--primary);">Olá, Futuro Enfermeiro!</h2>
+            </div>
+            <div class="revenue-card">
+                <span style="opacity: 0.7; color: white;">Fundo da Turma</span>
+                <strong class="revenue-val" id="total-turma-aluno">R$ 0,00</strong>
+            </div>
+            <h4 id="aluno-saudacao" style="color: var(--primary);"></h4>
+            <div id="meu-historico"></div>
+        </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div id="main-app" style="display: none;">
+        <div class="header">
+            <div class="tabs">
+                <button class="tab-btn active" id="tab-btn-cad" onclick="switchTab('cad')">ALUNOS</button>
+                <button class="tab-btn" id="tab-btn-pag" onclick="switchTab('pag')">CAIXA</button>
+                <button class="tab-btn" id="tab-btn-cob" onclick="switchTab('cob')">AVISOS</button>
+                <button class="tab-btn" id="tab-btn-rel" onclick="switchTab('rel')">GESTOR</button>
+            </div>
+            <button style="position: absolute; right: 20px; top: 22px; color: #ff4d4d; background: none; border: none;" onclick="location.reload()"><i class="fas fa-power-off"></i></button>
+        </div>
+        <div class="container">
+            <div id="tab-cad">
+                <div class="menu-banner" id="banner-cad"><h2>Gestão de Alunos</h2></div>
+                <div style="background: var(--glass); padding: 25px; border-radius: 25px; border: 1px solid var(--border);">
+                    <input type="hidden" id="edit-idx-aluno" value="-1">
+                    <label>Nome do Aluno</label><input type="text" id="cad-nome">
+                    <label>CPF</label><input type="text" id="cad-cpf">
+                    <label>Nascimento</label><input type="date" id="cad-nasc">
+                    <label>WhatsApp</label><input type="tel" id="cad-zap">
+                    <button class="btn btn-primary" onclick="handleAluno()">Salvar Aluno</button>
+                </div>
+                <div id="lista-cad" style="margin-top:20px"></div>
+            </div>
+
+            <div id="tab-pag" style="display: none;">
+                <div class="menu-banner" id="banner-pag"><h2>Caixa Individual</h2></div>
+                <div id="lista-pag"></div>
+            </div>
+
+            <div id="tab-cob" style="display: none;">
+                <div class="menu-banner" id="banner-cob"><h2>Cobrança e Avisos</h2></div>
+                <div class="grid-avisos">
+                    <button class="btn-aviso" style="background:#3498db" onclick="disparoColetivo('antecedente')">AVISO<br>5 DIAS</button>
+                    <button class="btn-aviso" style="background:#f39c12" onclick="disparoColetivo('hoje')">VENCE<br>HOJE</button>
+                    <button class="btn-aviso" style="background:#e74c3c" onclick="disparoColetivo('atraso')">LISTA<br>ATRASO</button>
+                </div>
+                <div id="lista-cobranca"></div>
+            </div>
+
+            <div id="tab-rel" style="display: none;">
+                <div class="menu-banner" id="banner-rel"><h2>Relatório Geral</h2></div>
+                <div class="revenue-card"><span>ARRECADADO</span><strong class="revenue-val" id="total-geral">R$ 0,00</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PAGAMENTO -->
+    <div class="overlay" id="modal-pagamento">
+        <div class="modal">
+            <span style="float:right; cursor:pointer; color: white;" onclick="fecharModal()">&times;</span>
+            <h3 id="m-nome" style="color: var(--primary); margin-bottom: 15px;"></h3>
+            <label>Mês(es) para Pagamento</label>
+            <select id="m-meses" multiple style="height: 120px;"></select>
+            <small style="color: #64748b; display: block; margin-bottom: 10px;">* Mostrando apenas mês atual e futuros.</small>
+            <label>Valor Mensal</label><input type="number" id="m-valor" value="50.00">
+            <button class="btn btn-primary" onclick="lancarPagamento()">Confirmar e Enviar</button>
+            <div id="m-historico" style="margin-top:20px; max-height:150px; overflow-y:auto;"></div>
+        </div>
+    </div>
+
+    <script>
+        let db = JSON.parse(localStorage.getItem('enfermagem_db')) || [];
+        let logadoIdx = null;
+        const mesesNomes = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+
+        function salvar() { localStorage.setItem('enfermagem_db', JSON.stringify(db)); }
+
+        function autenticar() {
+            const user = document.getElementById('user-login').value.trim();
+            const pass = document.getElementById('user-pass').value.trim();
+            if((user.toLowerCase() === "admin" || user === "000") && pass === "2026") { abrirPainelAdmin(); return; }
+            const aluno = db.find(a => a.cpf.replace(/\D/g,'') === user.replace(/\D/g,'') && a.nascimento.split('-')[0] === pass);
+            if(aluno) { logadoIdx = db.indexOf(aluno); abrirPainelAluno(); } else { alert("Dados incorretos!"); }
+        }
+
+        function abrirPainelAdmin() { document.getElementById('login-screen').style.display='none'; document.getElementById('main-app').style.display='block'; renderAlunos(); atualizarFaturamento(); }
+        function abrirPainelAluno() {
+            document.getElementById('login-screen').style.display='none'; document.getElementById('student-panel').style.display='block';
+            const a = db[logadoIdx]; document.getElementById('aluno-saudacao').innerText = "Olá, " + a.nome.split(' ')[0] + "!";
+            atualizarTotalTurmaPortal(); renderHistorico(a, 'meu-historico', false);
+        }
+
+        function handleAluno() {
+            const nome = document.getElementById('cad-nome').value, cpf = document.getElementById('cad-cpf').value, nasc = document.getElementById('cad-nasc').value, zap = document.getElementById('cad-zap').value.replace(/\D/g,''), idx = document.getElementById('edit-idx-aluno').value;
+            if(!nome || !cpf) return alert("Preencha os campos!");
+            if(idx === "-1") db.push({ nome, cpf, nascimento: nasc, zap, pagamentos: [] });
+            else db[idx] = {...db[idx], nome, cpf, nascimento: nasc, zap};
+            salvar(); renderAlunos(); 
+            document.getElementById('edit-idx-aluno').value = "-1";
+            document.getElementById('cad-nome').value = ""; document.getElementById('cad-cpf').value = "";
+        }
+
+        function lancarPagamento() {
+            const v = parseFloat(document.getElementById('m-valor').value), meses = Array.from(document.getElementById('m-meses').selectedOptions).map(o => o.value);
+            if(meses.length === 0) return alert("Selecione o mês!");
+            const agora = new Date(), dataF = agora.toLocaleDateString('pt-BR'), horaF = agora.toLocaleTimeString('pt-BR');
+            const aluno = db[logadoIdx];
+            meses.forEach(m => aluno.pagamentos.push({ mes: m, valor: v, data: dataF, hora: horaF }));
+            
+            const total = (v * meses.length).toFixed(2);
+            const msg = "*RECIBO DE PAGAMENTO - ENFERMAGEM 2026*\n\n*Aluno:* " + aluno.nome + "\n*Referência:* " + meses.join(', ') + "\n*Valor:* R$ " + total + "\n*Data/Hora:* " + dataF + " às " + horaF + "\n\n✅ *Agradecemos o seu pagamento!*\nEste valor é destinado exclusivamente à formatura da turma de *Técnico em Enfermagem*. Juntos estamos realizando esse sonho!\n💉🎓";
+            
+            window.open("https://api.whatsapp.com/send?phone=55" + aluno.zap + "&text=" + encodeURIComponent(msg), '_blank');
+            salvar(); abrirModalPagamento(logadoIdx); atualizarFaturamento();
+        }
+
+        function renderHistorico(aluno, id, admin) {
+            const l = document.getElementById(id);
+            l.innerHTML = aluno.pagamentos.map((p, i) => `
+                <div class="hist-item">
+                    <div><b>${p.mes}</b><br><small>R$ ${p.valor} em ${p.data}</small></div>
+                    ${admin ? `<button onclick="excluirPagamento(${i})" style="color:#ff4d4d; background:none; border:none; padding:10px;"><i class="fas fa-trash"></i></button>` : '<i class="fas fa-check-circle" style="color:var(--secondary)"></i>'}
+                </div>`).reverse().join('') || "<p style='text-align:center; opacity:0.5'>Sem registros.</p>";
+        }
+
+        function excluirPagamento(pIdx) {
+            if(confirm("Excluir pagamento?")) {
+                db[logadoIdx].pagamentos.splice(pIdx, 1);
+                salvar(); abrirModalPagamento(logadoIdx); atualizarFaturamento();
+            }
+        }
+
+        function abrirModalPagamento(idx) {
+            logadoIdx = idx; const a = db[idx];
+            document.getElementById('m-nome').innerText = a.nome;
+            const sel = document.getElementById('m-meses'); sel.innerHTML = "";
+            
+            const mesAtualIdx = new Date().getMonth(); // 0-11
+            
+            mesesNomes.forEach((m, i) => {
+                const ref = m + "/2026";
+                // Só adiciona se o índice do mês for maior ou igual ao mês atual
+                // E se o aluno já não tiver pago esse mês
+                if(i >= mesAtualIdx && !a.pagamentos.some(p => p.mes === ref)) {
+                    sel.innerHTML += `<option value="${ref}">${ref}</option>`;
+                }
+            });
+            
+            renderHistorico(a, 'm-historico', true);
+            document.getElementById('modal-pagamento').style.display = 'flex';
+        }
+
+        function disparoColetivo(tipo) {
+            const mesRef = mesesNomes[new Date().getMonth()] + "/2026";
+            let cont = 0;
+            db.forEach(aluno => {
+                if(!aluno.pagamentos.some(p => p.mes === mesRef)) {
+                    let t = tipo === 'antecedente' ? "Lembrete: Faltam 5 dias para o vencimento de " + mesRef : (tipo === 'hoje' ? "Vence hoje sua mensalidade de " + mesRef : "Atenção: Consta em aberto o mês de " + mesRef);
+                    setTimeout(() => window.open("https://api.whatsapp.com/send?phone=55" + aluno.zap + "&text=" + encodeURIComponent(t)), cont * 1500);
+                    cont++;
+                }
+            });
+        }
+
+        function renderCobranca() {
+            const lista = document.getElementById('lista-cobranca'), mesRef = mesesNomes[new Date().getMonth()] + "/2026";
+            lista.innerHTML = "";
+            db.forEach(a => {
+                if(!a.pagamentos.some(p => p.mes === mesRef)) {
+                    lista.innerHTML += `<div class="card-aluno"><span>${a.nome}</span><i class="fab fa-whatsapp" style="color:#25d366" onclick="window.open('https://api.whatsapp.com/send?phone=55${a.zap}')"></i></div>`;
+                }
+            });
+        }
+
+        function renderAlunos() {
+            const lCad = document.getElementById('lista-cad'), lPag = document.getElementById('lista-pag');
+            lCad.innerHTML = ""; lPag.innerHTML = "";
+            db.sort((a,b)=>a.nome.localeCompare(b.nome)).forEach((a, idx) => {
+                const realIdx = db.indexOf(a);
+                lCad.innerHTML += `<div class="card-aluno"><span>${a.nome}</span><button onclick="editarAluno(${realIdx})" style="color:var(--primary); background:none; border:none;"><i class="fas fa-edit"></i></button></div>`;
+                lPag.innerHTML += `<div class="card-aluno"><span>${a.nome}</span><button onclick="abrirModalPagamento(${realIdx})" style="background:var(--secondary); border:none; padding:8px 15px; border-radius:10px; color:white; font-weight:bold">CAIXA</button></div>`;
+            });
+        }
+
+        function switchTab(t) { 
+            ['cad','pag','cob','rel'].forEach(id => document.getElementById('tab-'+id).style.display = id === t ? 'block' : 'none');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.id === 'tab-btn-'+t));
+            if(t === 'cob') renderCobranca();
+        }
+        function fecharModal() { document.getElementById('modal-pagamento').style.display = 'none'; }
+        function atualizarFaturamento() { let t = 0; db.forEach(a => a.pagamentos.forEach(p => t += Number(p.valor))); document.getElementById('total-geral').innerText = t.toLocaleString('pt-BR', {style:'currency', currency:'BRL'}); }
+        function atualizarTotalTurmaPortal() { let t = 0; db.forEach(a => a.pagamentos.forEach(p => t += Number(p.valor))); document.getElementById('total-turma-aluno').innerText = t.toLocaleString('pt-BR', {style:'currency', currency:'BRL'}); }
+        function editarAluno(i) { const a = db[i]; document.getElementById('cad-nome').value = a.nome; document.getElementById('cad-cpf').value = a.cpf; document.getElementById('cad-nasc').value = a.nascimento; document.getElementById('cad-zap').value = a.zap; document.getElementById('edit-idx-aluno').value = i; switchTab('cad'); }
+    </script>
+</body>
+</html>
